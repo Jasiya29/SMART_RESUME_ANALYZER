@@ -1,0 +1,133 @@
+:root {
+  --black: #000000;
+  --dark-gray: #111111;
+  --border: #262626;
+  --white: #ececec;
+  --muted: #888888;
+}
+
+body, html, #root {
+  height: 100%;
+  background: var(--black);
+  margin: 0;
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+}
+
+.chat-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Limit width of content to middle 768px */
+.content-limiter {
+  max-width: 768px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.chat-header {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: px;
+  margin: 0 auto;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+}
+
+.message-wrapper {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.message-content {
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Centered Input Area */
+.chat-input-area {
+  padding: 1rem 1rem 2rem 1rem;
+  background: var(--black);
+}
+
+.input-box {
+  background: var(--dark-gray);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  resize: none;
+  font-size: 1rem;
+  padding: 8px 0;
+}
+
+.send-btn {
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.send-btn:disabled {
+  background: #333;
+  color: #555;
+}
+
+.file-preview {
+  font-size: 12px;
+  color: #3b82f6;
+  margin: 10px 0 0 20px;
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
