@@ -9,7 +9,9 @@ public class ResumeAnalysis {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
     private String filename;
     
     @Column(columnDefinition = "TEXT")
@@ -42,7 +44,8 @@ public class ResumeAnalysis {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
-
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
     public String getFilename() { return filename; }
     public void setFilename(String filename) { this.filename = filename; }
 
